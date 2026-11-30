@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="PrimaryColor">#6846D9</Color>
+    <Color x:Key="PrimaryDarkColor">#30205F</Color>
+    <Color x:Key="BackgroundColor">#F5F5FA</Color>
+    <Color x:Key="CardColor">#FFFFFF</Color>
+    <Color x:Key="BorderColor">#D5D5E5</Color>
+    <Color x:Key="InputColor">#E9EAF1</Color>
+    <Color x:Key="SuccessColor">#DDF4E2</Color>
+    <Color x:Key="SuccessTextColor">#256B37</Color>
+    <Color x:Key="SuccessBackgroundColor">White</Color>
+    <Color x:Key="TextColor">#202020</Color>
+    <Color x:Key="ErrorColor">#F8D7DA</Color>
+    <Color x:Key="ErrorTextColor">#721C24</Color>
+    <Color x:Key="ErrorBackgroundColor">White</Color>   
+
+    <Style TargetType="Label">
+        <Setter Property="TextColor"
+                Value="{StaticResource TextColor}" />
+        <Setter Property="FontSize"
+                Value="14" />
+        <Setter Property="VerticalOptions"
+                Value="Center" />
+    </Style>
+
+    <Style TargetType="Border">
+
+        <Setter Property="BackgroundColor"
+                Value="{StaticResource CardColor}" />
+
+        <Setter Property="Stroke"
+                Value="{StaticResource BorderColor}" />
+
+        <Setter Property="StrokeThickness"
+                Value="1" />
+        
+        <Setter Property="Padding"
+                Value="12" />
+
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="15" />
+            </Setter.Value>
+        </Setter>
+
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="BackgroundColor"
+                Value="{StaticResource PrimaryColor}" />
+        <Setter Property="TextColor"
+                Value="White" />
+        <Setter Property="FontSize"
+                Value="14" />
+        <Setter Property="FontAttributes"
+                Value="Bold" />
+        <Setter Property="CornerRadius"
+                Value="12" />
+        <Setter Property="HeightRequest"
+                Value="42" />
+    </Style>
+
+    <Style TargetType="Switch">
+        <Setter Property="OnColor"
+                Value="{StaticResource PrimaryColor}" />
+        <Setter Property="OffColor"
+                Value="{StaticResource InputColor}" />
+    </Style>
+
+</ResourceDictionary>

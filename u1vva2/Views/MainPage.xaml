@@ -1,0 +1,228 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:u1vva2.Converters"
+             x:Class="u1vva2.Views.MainPage"
+             BackgroundColor="#F5F5FA">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:MotionStateColorConverter
+                x:Key="MotionStateColorConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="15" Spacing="12">
+
+            <Grid ColumnDefinitions="40,*" Padding="10">
+
+                <Label Text="📱" FontSize="26"/>
+
+                <Label Grid.Column="1"
+                       Text="Mobile Motion Tracker"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource PrimaryDarkColor}"/>
+
+            </Grid>
+
+            <Border>
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="📍 Helymeghatározás"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkColor}"/>
+
+                    <Grid ColumnDefinitions="80,*"
+                          RowDefinitions="Auto,Auto"
+                          RowSpacing="6">
+
+                        <Label Text="Szélesség:"/>
+
+                        <Label Grid.Column="1"
+                               Text="{Binding Latitude}"
+                               BackgroundColor="{StaticResource InputColor}"
+                               Padding="5"/>
+
+                        <Label Grid.Row="1"
+                               Text="Hosszúság:"/>
+
+                        <Label Grid.Row="1"
+                               Grid.Column="1"
+                               Text="{Binding Longitude}"
+                               BackgroundColor="{StaticResource InputColor}"
+                               Padding="5"/>
+
+                    </Grid>
+
+                    <Button Text="📍 Helyzet lekérdezése"
+                            Clicked="OnGetLocationClicked"/>
+
+                    <Label Text="{Binding LocationStatus}"
+                           BackgroundColor="{StaticResource InputColor}"
+                           TextColor="{StaticResource TextColor}"
+                           Padding="8"
+                           FontSize="13"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border>
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="〰️ Gyorsulásmérő"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkColor}"/>
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <Label Text="Mérés bekapcsolva"/>
+
+                        <Switch Grid.Column="1"
+                                x:Name="AccelerometerSwitch"
+                                Toggled="OnAccelerometerToggled"/>
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="100,*"
+                          RowDefinitions="Auto,Auto,Auto"
+                          RowSpacing="5">
+
+                        <Label Text="X tengely"/>
+
+                        <Label Grid.Column="1"
+                               Text="{Binding XValue}"
+                               BackgroundColor="{StaticResource InputColor}"
+                               Padding="4"/>
+
+                        <Label Grid.Row="1"
+                               Text="Y tengely"/>
+
+                        <Label Grid.Row="1"
+                               Grid.Column="1"
+                               Text="{Binding YValue}"
+                               BackgroundColor="{StaticResource InputColor}"
+                               Padding="4"/>
+
+                        <Label Grid.Row="2"
+                               Text="Z tengely"/>
+
+                        <Label Grid.Row="2"
+                               Grid.Column="1"
+                               Text="{Binding ZValue}"
+                               BackgroundColor="{StaticResource InputColor}"
+                               Padding="4"/>
+
+                    </Grid>
+
+                    <Label Text="{Binding Acceleration}"
+                           TextColor="Black"/>
+
+                    <HorizontalStackLayout Spacing="5">
+
+                        <Label Text="Mozgás állapota:"/>
+
+                        <Label Text="{Binding MotionState}"
+                               BackgroundColor="{Binding MotionState, Converter={StaticResource MotionStateColorConverter}}"
+                               TextColor="{StaticResource SuccessTextColor}"
+                               FontAttributes="Bold"
+                               Padding="5"/>
+
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border>
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="🧭 Iránytű"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkColor}"/>
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <Label Text="Mérés bekapcsolva"/>
+
+                        <Switch x:Name="CompassSwitch"
+                                Grid.Column="1"
+                                Toggled="OnCompassToggled"/>
+
+                    </Grid>
+
+                    <Grid WidthRequest="180"
+                          HeightRequest="180"
+                          HorizontalOptions="Center">
+
+                        <Ellipse Fill="{StaticResource InputColor}"
+                                 Stroke="{StaticResource BorderColor}"
+                                 StrokeThickness="2"/>
+
+                        <Label Text="É"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Start"
+                               Margin="0,8,0,0"/>
+
+                        <Label Text="D"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="End"
+                               Margin="0,0,0,8"/>
+
+                        <Label Text="Ny"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Start"
+                               VerticalOptions="Center"
+                               Margin="12,0,0,0"/>
+
+                        <Label Text="K"
+                               FontAttributes="Bold"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"
+                               Margin="0,0,12,0"/>
+
+                        <Label Text="➤"
+                               FontSize="40"
+                               TextColor="#D34B55"
+                               Rotation="{Binding CompassRotation}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10">
+
+                        <Label Text="{Binding Direction}"
+                               BackgroundColor="{StaticResource InputColor}"
+                               TextColor="{StaticResource PrimaryDarkColor}"
+                               Padding="8"/>
+
+                        <Label Grid.Column="1"
+                               Text="{Binding CardinalDirection}"
+                               BackgroundColor="{StaticResource InputColor}"
+                               TextColor="{StaticResource PrimaryDarkColor}"
+                               Padding="8"/>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
